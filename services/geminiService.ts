@@ -3,7 +3,7 @@ type TranscriptionResponse = {
   error?: string;
 };
 
-// Helper to convert File to base64 for the Gemini API
+// Helper to convert File to base64 for the transcription endpoint
 const fileToBase64Payload = async (file: File) => {
   const base64EncodedDataPromise = new Promise<string>((resolve) => {
     const reader = new FileReader();
@@ -13,35 +13,31 @@ const fileToBase64Payload = async (file: File) => {
 
   return {
     data: await base64EncodedDataPromise,
-    mimeType: file.type,
+    mimeType: file.type || 'audio/mpeg',
   };
 };
 
-export const transcribeAudio = async (audioFile: File, apiKey?: string): Promise<string> => {
+export const transcribeAudio = async (audioFile: File): Promise<string> => {
   const audioPayload = await fileToBase64Payload(audioFile);
-  const payload = {
-    ...audioPayload,
-    apiKey,
-  };
 
   try {
-    const response = await fetch('/.netlify/functions/transcribe-audio', {
+    const response = await fetch('/api/transcribe-audio', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify(payload),
+      body: JSON.stringify(audioPayload),
     });
 
-    if (!response.ok) {
-      throw new Error(`Transcription failed with status ${response.status}`);
-    }
+    const data = (await response.json().catch(() => ({}))) as TranscriptionResponse;
 
-    const data = (await response.json()) as TranscriptionResponse;
+    if (!response.ok) {
+      throw new Error(data.error || `Transcription failed with status ${response.status}`);
+    }
 
     if (data.error) {
       console.error('Error transcribing audio with Gemini:', data.error);
-      return `[00:00.00]Transcription failed: API error.`;
+      return `[00:00.00]Transcription failed: ${data.error}`;
     }
 
     const lrcContent = data.text?.trim() ?? '';

@@ -461,6 +461,23 @@ const LyricVisualizer: React.FC<LyricVisualizerProps> = ({ track, settings }) =>
   const currentColors = useMemo(() => paletteMap[settings.palette], [settings.palette]);
   const currentLine = lyrics[currentIndex];
   const nextLine = lyrics[currentIndex + 1];
+  const renderedWords = useMemo(() => (currentLine?.text || '...').split(' ').map((word, i) => {
+      const animIndex = (word.length + i) % animations.length;
+      const colorIndex = (word.length + i) % currentColors.length;
+
+      return (
+          <span
+              key={`${currentKey}-${i}`}
+              className={`inline-block font-black text-6xl lg:text-9xl uppercase leading-none tracking-tight ${currentColors[colorIndex]} ${animations[animIndex]}`}
+              style={{
+                  animationDelay: `${i * 50}ms`,
+                  filter: 'drop-shadow(0 0 10px rgba(0,0,0,0.5))'
+              }}
+          >
+              {word}
+          </span>
+      );
+  }), [currentLine, currentKey, currentColors]);
 
   return (
     <div className="h-full w-full flex items-center justify-center overflow-hidden relative bg-transparent">
@@ -480,23 +497,7 @@ const LyricVisualizer: React.FC<LyricVisualizerProps> = ({ track, settings }) =>
                     textShadow: '0 20px 50px rgba(0,0,0,0.9)' // Deep shadow to pop from bg
                 }}
             >
-                {useMemo(() => (currentLine?.text || '...').split(' ').map((word, i) => {
-                    const animIndex = (word.length + i) % animations.length;
-                    const colorIndex = (word.length + i) % currentColors.length;
-                    
-                    return (
-                        <span 
-                            key={`${currentKey}-${i}`} 
-                            className={`inline-block font-black text-6xl lg:text-9xl uppercase leading-none tracking-tight ${currentColors[colorIndex]} ${animations[animIndex]}`}
-                            style={{ 
-                                animationDelay: `${i * 50}ms`, 
-                                filter: 'drop-shadow(0 0 10px rgba(0,0,0,0.5))'
-                            }}
-                        >
-                            {word}
-                        </span>
-                    )
-                }), [currentLine, currentKey, currentColors, settings])}
+                {renderedWords}
             </div>
             
             {/* Next Line Preview */}

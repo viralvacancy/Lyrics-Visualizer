@@ -7,12 +7,11 @@ import LyricVisualizer from './components/LyricVisualizer';
 import AudioPlayer from './components/AudioPlayer';
 import VisualizerControls from './components/ModeSelector'; // Repurposed component
 import LrcEditorModal from './components/LrcEditorModal';
-import ApiKeyModal from './components/ApiKeyModal';
 import { extractFilesFromArchive } from './services/archiveService';
 import { transcribeAudio } from './services/geminiService';
 import { saveLrc, loadLrc } from './utils/localStorage';
 import { downloadLrcFile } from './utils/fileDownloader';
-import { LoadingSpinner, SettingsIcon } from './components/Icons';
+import { LoadingSpinner } from './components/Icons';
 import { limitConcurrency } from './utils/concurrency';
 
 function App() {
@@ -26,8 +25,6 @@ function App() {
       bgEffect: 'stars'
   });
 
-  const [apiKey, setApiKey] = useState('');
-  const [isApiKeyModalOpen, setIsApiKeyModalOpen] = useState(false);
   const [isEditorOpen, setIsEditorOpen] = useState(false);
   const [trackToEdit, setTrackToEdit] = useState<{ index: number, track: Track } | null>(null);
 
@@ -46,7 +43,7 @@ function App() {
 
         if (!lrc) {
             try {
-                lrc = await transcribeAudio(file, apiKey);
+                lrc = await transcribeAudio(file);
                 saveLrc(file.name, lrc);
             } catch (error) {
                 console.error(`Failed to transcribe ${file.name}:`, error);
@@ -80,7 +77,7 @@ function App() {
         setIsLoading(false);
         setLoadingMessage('');
     }
-  }, [currentTrackIndex, apiKey]);
+  }, [currentTrackIndex]);
 
   const handleFilesSelected = async (fileList: FileList) => {
     const files = Array.from(fileList);
@@ -192,13 +189,6 @@ function App() {
               {showUploader && (
                 <div className="absolute inset-0 bg-black/70 backdrop-blur-xl flex items-center justify-center p-8 z-30">
                   <div className="w-full max-w-lg animate-fade-in-up relative">
-                    <button
-                      onClick={() => setIsApiKeyModalOpen(true)}
-                      className="absolute top-0 right-0 p-2 text-gray-400 hover:text-white transition-colors"
-                      title="API Key Settings"
-                    >
-                      <SettingsIcon />
-                    </button>
                     <h1 className="mx-12 mb-3">
                       <img src="/gemini-audio.svg" alt="Gemini Audio" width="610" height="112" className="block w-full h-auto" />
                     </h1>
@@ -233,16 +223,6 @@ function App() {
       <footer className="flex-shrink-0 relative z-50">
         <AudioPlayer track={currentTrack} onEnded={handleNextTrack} />
       </footer>
-
-      <ApiKeyModal
-        isOpen={isApiKeyModalOpen}
-        onClose={() => setIsApiKeyModalOpen(false)}
-        onSave={(key) => {
-          setApiKey(key);
-          setIsApiKeyModalOpen(false);
-        }}
-        currentKey={apiKey}
-      />
 
       {isEditorOpen && trackToEdit && (
         <LrcEditorModal
