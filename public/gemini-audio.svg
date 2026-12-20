@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 112">
+  <defs>
+    <linearGradient id="spectrum">
+      <stop stop-color="#49f6ff"/>
+      <stop offset=".5" stop-color="#a48aff"/>
+      <stop offset="1" stop-color="#ff65c4"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#spectrum)" stroke-width="8" stroke-linecap="round">
+    <path d="M6 55v2M19 43v26M32 25v62M45 9v94M58 38v36M71 22v68M84 43v26M97 55v2"/>
+  </g>
+  <g transform="translate(122 32) skewX(-8)">
+    <path fill="#f6f5ff" d="M47 0H12L0 12V48H47V20H23V30H35V37H12V11H47Z
+      M55 0H98V11H67V19H94V29H67V37H98V48H55Z
+      M106 48V0H119L135 24L151 0H164V48H152V20L135 44L118 20V48Z
+      M173 0H185V48H173Z M194 48V0H206L232 30V0H244V48H232L206 18V48Z M253 0H265V48H253Z"/>
+    <path fill="url(#spectrum)" fill-rule="evenodd" d="M284 48L302 0H317L335 48H322L319 39H300L297 48Z M304 29H315L309.5 12Z
+      M339 0H351V37H373V0H385V37L374 48H350L339 37Z
+      M393 0H429L441 12V36L429 48H393Z M405 11V37H425L429 33V15L425 11Z
+      M449 0H461V48H449Z M469 11L480 0H505L516 11V37L505 48H480L469 37Z M481 11V37H504V11Z" transform="translate(46 0) scale(.84 1)"/>
+  </g>
+</svg>
