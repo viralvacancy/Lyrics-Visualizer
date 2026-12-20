@@ -184,7 +184,9 @@ function App() {
                     >
                       <SettingsIcon />
                     </button>
-                    <h1 className="text-5xl font-bold font-orbitron text-center mb-2 text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-500 drop-shadow-[0_0_15px_rgba(168,85,247,0.5)]">GEMINI AUDIO</h1>
+                    <h1 className="mx-12 mb-3">
+                      <img src="/gemini-audio.svg" alt="Gemini Audio" width="610" height="112" className="block w-full h-auto" />
+                    </h1>
                     <p className="text-center text-gray-400 mb-10 tracking-wide text-sm">AI-POWERED LYRIC SYNCHRONIZATION & VISUALIZER</p>
                     <FileUpload onFilesSelected={handleFilesSelected} disabled={isLoading} />
                   </div>
